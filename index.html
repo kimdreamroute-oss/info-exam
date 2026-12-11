@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정보 기말고사 정복!</title>
+<style>
+:root{--bg:#fff9ef;--card:#fff;--ink:#243049;--sub:#6b7488;--line:#eadfca;--data:#e8742c;--prog:#3f9a52;--pri:#6c5ce7;--ok:#1e9e63;--no:#e0485a;--yellow:#ffe27a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;word-break:keep-all}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:3px solid var(--yellow);box-shadow:0 2px 8px #0000000d}
+.bar{max-width:1000px;margin:auto;display:flex;align-items:center;gap:4px;padding:8px 14px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;margin-right:auto}
+#burger{display:none;font-size:26px;padding:0 6px}
+#menu{display:flex;gap:4px;align-items:center}
+.group{position:relative}
+.top{padding:8px 12px;border-radius:10px;font-weight:700;display:block}
+.top:hover,.group.open>.top{background:#f4efff}
+.drop{display:none;position:absolute;right:0;top:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;min-width:250px;box-shadow:0 10px 24px #00000022}
+.group.open>.drop{display:block}
+.drop a{display:block;padding:9px 12px;border-radius:8px}
+.drop a:hover{background:#fff4c9}
+.drop b{display:block;font-size:12px;color:var(--sub);padding:6px 12px 2px}
+main{max-width:1000px;margin:auto;padding:18px 14px 70px}
+h1{font-size:26px;line-height:1.35}
+h2{font-size:20px;margin:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 3px 10px #00000008}
+.hero{text-align:center;background:linear-gradient(135deg,#fff1b8,#ffe0ec 55%,#e6e0ff);border:0}
+.big{display:inline-block;margin-top:14px;background:var(--pri);color:#fff;font-weight:800;font-size:21px;padding:14px 34px;border-radius:40px;box-shadow:0 6px 0 #4b3dc0}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #4b3dc0}
+.progress{height:18px;background:#fff;border-radius:20px;overflow:hidden;margin:14px auto 4px;max-width:520px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#ffb347,#ff6b8b);transition:width .4s}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.steps div{background:#fff;border:2px dashed var(--line);border-radius:16px;padding:14px;text-align:center}
+.steps span{font-size:32px;display:block}
+.mission{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;flex-wrap:wrap}
+.mission input{width:24px;height:24px;accent-color:var(--ok)}
+.mission .t{font-weight:800;min-width:48px;color:var(--pri)}
+.mission .w{flex:1;min-width:170px}
+.mission.done .w{text-decoration:line-through;color:var(--sub)}
+.go{background:#f4efff;color:var(--pri);font-weight:700;border-radius:20px;padding:5px 13px;font-size:14px;display:inline-block}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.stage{display:block;background:#fff;border-radius:16px;padding:14px;border:2px solid var(--line);border-top:8px solid var(--c);transition:transform .15s}
+.stage:hover{transform:translateY(-3px)}
+.stage small{color:var(--sub)}
+.stage strong{display:block}
+.stars{color:#f5b301;font-size:20px;letter-spacing:2px}
+.tag{display:inline-block;background:var(--c);color:#fff;border-radius:20px;padding:2px 12px;font-size:13px;font-weight:700}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0}
+.tabs a{white-space:nowrap;background:#fff;border:2px solid var(--line);border-radius:30px;padding:7px 15px;font-weight:700;font-size:15px}
+.tabs a.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.pic{display:block;width:100%;max-width:720px;margin:0 auto 14px;border-radius:14px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+.empty{text-align:center;padding:40px 16px;color:var(--sub)}
+.empty span{font-size:46px;display:block}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.flip{min-height:140px;border-radius:18px;padding:16px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:17px;background:#fff4b8;border:2px solid #f0d96a;white-space:pre-line}
+.flip.on{background:#d9f7e6;border-color:#8fd8b0}
+.q{font-weight:800;font-size:19px;margin:8px 0;white-space:pre-line}
+pre{background:#202a44;color:#f3f6ff;border-radius:12px;padding:14px;overflow-x:auto;font:15px/1.55 Consolas,"Malgun Gothic",monospace;margin:10px 0}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 15px;margin-top:9px;white-space:pre-line}
+.opt:not(:disabled):hover{border-color:var(--pri);background:#f7f5ff}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:#dff7ea;font-weight:800}
+.opt.no{border-color:var(--no);background:#ffe5e8}
+.why{margin-top:14px;padding:13px 15px;border-radius:14px;background:#fff6d1}
+.ans{color:var(--ok);font-weight:800;white-space:pre-line}
+.answers{margin-top:16px}
+.answers summary{cursor:pointer;font-weight:800;font-size:18px}
+.answers ol{padding-left:22px}
+.answers li{padding:12px 0;border-bottom:1px dashed var(--line)}
+.answers .q{font-size:16px;margin:0 0 4px}
+.next{margin-top:14px;background:var(--pri);color:#fff;font-weight:800;border-radius:30px;padding:10px 28px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+.note h3{margin:18px 0 8px;background:linear-gradient(transparent 55%,var(--yellow) 55%);display:inline-block;font-size:18px}
+.note ul{padding-left:20px}
+.note table{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+.note th,.note td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.note th{background:#fff2e6}
+#zoom{display:none;position:fixed;inset:0;background:#000d;z-index:50;overflow:auto;padding:16px;cursor:zoom-out}
+#zoom img{display:block;margin:auto;width:100%;max-width:1100px}
+@media(max-width:760px){
+ #burger{display:block}
+ #menu{display:none;width:100%;flex-direction:column;align-items:stretch}
+ #menu.show{display:flex}
+ .drop{position:static;box-shadow:none}
+ .steps{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav><div class="bar">
+ <a class="logo" href="#home">🚀 정보 기말 정복</a>
+ <button id="burger" aria-label="메뉴 열기">☰</button>
+ <div id="menu"></div>
+</div></nav>
+<main id="app"></main>
+<div id="zoom"><img alt="크게 보기"></div>
+
+<script>
+const IMG_NAMES=[['02','손글씨_노트','✍️ 손글씨 노트'],['03','암기_카드','🃏 암기 카드'],['04','그림_요약','🎨 그림 요약'],['05','풀이_단계','🪜 풀이 단계'],['06','포스트잇_공부벽','📌 포스트잇'],['07','개념_비교','⚖️ 개념 비교']];
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+
+/* folder: 자료 폴더, mid: 그림 파일 이름의 가운데 말, pages: 필기노트 쪽 번호
+   quiz: [문제, 정답, 오답, 오답, 오답, 해설, 코드]  cards: [질문, 답] */
+const L=[
+{id:'zip',unit:'u1',no:'1-1',name:'데이터의 압축',book:'50~57쪽',folder:'1',mid:'',pages:range(1,4),
+cards:[['데이터 압축이란?','원본 데이터를 더 작은 용량으로 만드는 것'],['압축비 구하는 식은?','압축 전 크기 ÷ 압축 후 크기'],['무손실 압축 방법 3가지','런 길이 부호화\n사전 압축\n허프만 부호화'],['허프만 부호화의 핵심','자주 나오는 글자일수록 짧은 코드'],['무손실 파일 형식','ZIP, PNG, GIF'],['손실 파일 형식','JPEG, MPEG, MP3'],['소리를 디지털로 바꾸는 순서','표본화 → 양자화 → 부호화'],['MPEG는 무엇을 저장할까?','연속된 프레임에서 달라진 부분']],
+quiz:[
+['무손실 압축에 대한 설명으로 옳은 것은?','복원하면 원본과 똑같다','압축률이 손실 압축보다 항상 높다','대표 형식은 JPEG와 MP3이다','일부 정보를 버려서 용량을 줄인다','무손실은 원본 그대로 복원! 대표 형식은 ZIP, PNG, GIF예요.'],
+['문자열 AAADDBOOOO를 런 길이 부호화한 결과는?','A3D2B1O4','3A2D1B4O4','A3D2BO4','ADBO3214','글자 + 반복 횟수: A 3번, D 2번, B 1번, O 4번'],
+['압축 전 10바이트, 압축 후 8바이트일 때 압축비는?','1.25','0.8','2','18','압축비 = 전 ÷ 후 = 10 ÷ 8 = 1.25'],
+['허프만 부호화에서 가장 짧은 코드를 받는 글자는?','가장 자주 나오는 글자','가장 적게 나오는 글자','맨 처음에 나오는 글자','알파벳 순서가 가장 빠른 글자','자주 나올수록 짧게! 그래야 전체 용량이 줄어요.'],
+['런 길이 부호화의 효과가 가장 좋은 데이터는?','같은 색이 길게 이어지는 단색 아이콘','색이 아주 다양한 풍경 사진','HURRAY처럼 반복이 적은 단어','모든 글자가 서로 다른 암호문','반복이 적으면 오히려 용량이 커질 수 있어요.'],
+['손실 압축 파일 형식끼리 묶은 것은?','JPEG, MPEG, MP3','ZIP, PNG, GIF','PNG, JPEG, ZIP','GIF, MP3, ZIP','JPEG(사진), MPEG(영상), MP3(소리)'],
+['JPEG 압축에 대한 설명으로 옳은 것은?','사람 눈이 색보다 밝기에 민감한 점을 이용한다','프레임 사이의 차이만 저장한다','사람이 못 듣는 소리를 버린다','원본을 100% 그대로 복원한다','JPEG는 밝기 정보를 중요하게 두고, 8×8 블록으로 나눠 압축해요.'],
+['소리를 디지털 데이터로 바꾸는 순서는?','표본화 → 양자화 → 부호화','양자화 → 표본화 → 부호화','부호화 → 표본화 → 양자화','표본화 → 부호화 → 양자화','"표 → 양 → 부"로 외우기!'],
+['H1A6P2Y1을 복원하면?','HAAAAAAPPY','HAAPPY','HHAAAAAAPY','HAPPYYYYYY','H 1번, A 6번, P 2번, Y 1번']]},
+
+{id:'enc',unit:'u1',no:'1-2',name:'데이터의 암호화',book:'58~65쪽',folder:'2',mid:'암호화_',pages:range(5,9),
+cards:[['평문 → 암호문으로 바꾸는 것은?','암호화\n(거꾸로는 복호화)'],['암호화의 기능 3가지','기밀성, 무결성, 인증'],['치환형 암호란?','글자를 다른 글자로 바꾼다'],['전치형 암호란?','글자는 그대로, 순서를 바꾼다'],['복호화할 수 없는 암호화는?','단방향 암호화 (해시)'],['대칭 암호화의 키','암호화 키 = 복호화 키'],['비대칭 암호화의 키','공개키 + 개인키 (한 쌍)'],['전자 서명은 어떤 키로 잠글까?','본인의 개인키']],
+quiz:[
+['카이사르 암호(키 3)로 CAT을 암호화하면?','FDW','ZXQ','DBU','GEX','알파벳을 3칸 뒤로: C→F, A→D, T→W'],
+['글자는 그대로 두고 순서만 바꾸는 암호 방식은?','전치형 암호','치환형 암호','단방향 암호','비대칭 암호','전치 = 위치를 바꿈, 치환 = 글자를 교환'],
+['COMPUTER를 키 35164827로 전치 암호화한 결과는?','MUCTPROE','CMOPTURE','RETUPMOC','FRPSXWHU','3, 5, 1, 6, 4, 8, 2, 7번째 글자를 차례로 가져와요.'],
+['단방향 암호화에 대한 설명으로 옳은 것은?','암호화는 되지만 복호화는 할 수 없다','암호화 키와 복호화 키가 같다','공개키와 개인키를 사용한다','같은 평문도 할 때마다 결과가 다르다','비밀번호 저장, 파일 변조 확인에 써요. 같은 평문은 항상 같은 값!'],
+['대칭 암호화의 문제점은?','키를 상대에게 안전하게 전달해야 한다','처리 속도가 매우 느리다','복호화가 불가능하다','전자 서명에만 쓸 수 있다','키 배송 문제! 대신 속도는 빨라요.'],
+['비대칭 암호화에 대한 설명으로 옳은 것은?','서로 다른 두 개의 키를 사용한다','대칭 암호화보다 처리 속도가 빠르다','개인키를 모두에게 공개한다','비밀키를 반드시 상대에게 보내야 한다','공개키는 공개, 개인키는 나만! 속도는 느려요.'],
+['A만 읽을 수 있게 보내려면 무엇으로 암호화해야 할까?','A의 공개키','A의 개인키','내 개인키','아무 키나 상관없다','A의 공개키로 잠그면 A의 개인키로만 열려요.'],
+['내용이 바뀌지 않았는지 확인하는 암호화의 기능은?','무결성','기밀성','인증','압축성','기밀성=볼 수 있는 사람 제한, 인증=본인 확인'],
+['대칭 암호화를 활용한 사례끼리 묶은 것은?','OTP, 보안 카드','전자 서명, 공동 인증서','해시 함수, 블록체인','워드 클라우드, 산점도','비대칭 암호화 사례는 전자 서명, 공동 인증서예요.']]},
+
+{id:'collect',unit:'u2',no:'2-1',name:'빅데이터 수집',book:'66~69쪽',folder:'8',mid:'빅데이터_',pages:[],
+note:`<h3>빅데이터란? (66~67쪽)</h3>
+<p>기존의 관리 방법이나 분석 체계로는 처리하기 어려운 <b>막대한 양의 데이터</b> 또는 그것을 처리하는 기술</p>
+<ul><li>합리적 의사 결정과 문제 해결에 쓰는 도구</li><li>수집·처리할 때 <b>윤리적 문제</b>(개인정보 유출 등)를 꼭 고려</li><li>활용: 맞춤형 운동 처방, 건강·질병 분석, 은행의 맞춤 금융 상품, 광고·영상 추천</li></ul>
+<h3>★ 3V</h3>
+<table><tr><th>특징</th><th>뜻</th></tr><tr><td><b>양 (Volume)</b></td><td>크기가 TB~PB에 이를 만큼 매우 크다</td></tr><tr><td><b>속도 (Velocity)</b></td><td>센서·인터넷·모바일에서 빠르게 생성·수집된다</td></tr><tr><td><b>다양성 (Variety)</b></td><td>데이터베이스, 이메일, SNS 글 등 형태가 다양하다</td></tr></table>
+<p>가치(Value), 정확성(Veracity)을 더해 4V·5V라고도 해요.</p>
+<h3>★ 수집 방법 4가지 (68~69쪽)</h3>
+<table><tr><th>방법</th><th>특징</th><th>예</th></tr>
+<tr><td><b>공공 데이터</b></td><td>공공 기관이 만들고 모은 데이터. 개방성이 가장 큰 특징, 신뢰성이 높다</td><td>공공데이터포털, 기상자료개방포털, 제주데이터허브, 부동산통계정보시스템</td></tr>
+<tr><td><b>민간 데이터</b></td><td>주로 상업적 목적·업무 효율을 위해 수집. 더 전문적이고 일상에 도움</td><td>캐글(Kaggle), 데이콘(DACON)</td></tr>
+<tr><td><b>웹크롤링</b></td><td>웹 크롤러(프로그램)가 웹 사이트의 정보를 <b>자동으로</b> 수집</td><td>감염병 환자 수 같은 최신 특정 정보</td></tr>
+<tr><td><b>직접 수집</b></td><td>필요한 데이터가 없을 때 직접 모은다</td><td>설문 조사, 카메라 촬영, 센서</td></tr></table>
+<p>실습: 캐글에서 <b>칼로리 데이터</b>(fmendes-DAT263x-demos) 내려받기</p>`,
+cards:[['빅데이터의 3V','양(Volume)\n속도(Velocity)\n다양성(Variety)'],['데이터 수집 방법 4가지','공공 데이터, 민간 데이터,\n웹크롤링, 직접 수집'],['공공 데이터의 가장 큰 특징','개방성'],['민간 데이터 사이트 2곳','캐글, 데이콘'],['웹 정보를 자동으로 모으는 것은?','웹크롤링'],['직접 수집의 예','설문 조사, 카메라, 센서']],
+quiz:[
+['빅데이터의 3V에 해당하지 않는 것은?','시각화(Visualization)','양(Volume)','속도(Velocity)','다양성(Variety)','3V = 양, 속도, 다양성'],
+['"이메일, SNS 게시물, 데이터베이스처럼 형태가 여러 가지"는 어떤 특징?','다양성(Variety)','양(Volume)','속도(Velocity)','정확성(Veracity)','형태와 종류가 여러 가지 = 다양성'],
+['공공 데이터에 대한 설명으로 옳은 것은?','공공 기관이 생성·수집하며 개방성이 큰 특징이다','주로 상업적 목적으로 기업이 수집한다','누구도 자유롭게 쓸 수 없다','반드시 설문 조사로만 모은다','공공 데이터는 신뢰성이 높고 개방돼 있어요.'],
+['민간 데이터를 수집할 수 있는 사이트는?','캐글(Kaggle)','공공데이터포털','기상자료개방포털','부동산통계정보시스템','캐글과 데이콘이 대표적인 민간 데이터 사이트'],
+['웹 사이트의 정보를 프로그램으로 자동 수집하는 방법은?','웹크롤링','직접 수집','데이터 정규화','워드 클라우드','web crawler가 하는 수집 작업 = 웹크롤링'],
+['온도·습도 센서로 교실 데이터를 모았다. 어떤 수집 방법?','직접 수집','공공 데이터','민간 데이터','웹크롤링','설문, 카메라, 센서는 직접 수집'],
+['빅데이터를 활용할 때 가장 주의할 점은?','개인정보가 유출되지 않게 한다','데이터는 무조건 적게 모은다','출처는 확인하지 않아도 된다','모든 개인정보를 공개한다','수집·분석할 때 윤리적 문제를 고려해야 해요.']]},
+
+{id:'pre',unit:'u2',no:'2-2',name:'빅데이터 전처리',book:'70~75쪽',folder:'3',mid:'전처리_',pages:range(1,5),
+note:`<h3>70쪽 · 전처리의 개념</h3>
+<p><b>데이터 전처리</b> = 원시 데이터를 원하는 형식으로 변환하는 작업. 분석이나 기계학습을 준비하는 가장 기초 단계</p>
+<table><tr><th>데이터 정리</th><td>오류·불일치·누락된 데이터를 제거하거나 수정 (중복 제거, 맞춤법 수정, 빈값 채우기)</td></tr><tr><th>데이터 통합</th><td>비슷한 데이터를 하나로 합치기</td></tr><tr><th>데이터 정규화</th><td>공통 척도나 일정한 범위로 바꾸기</td></tr></table>
+<p>과정: <b>문제 상황 이해 → 수집 → 탐색 → 전처리</b></p>`,
+cards:[['데이터 전처리란?','원시 데이터를 원하는 형식으로 바꾸는 작업'],['결측치란?','누락된 빈값'],['이상치란?','일반적이지 않은 데이터'],['결측치를 처리하는 위젯','Impute'],['두 데이터를 합치는 위젯','Merge Data'],['숫자를 구간으로 나누는 위젯','Discretize']],
+quiz:[
+['데이터 전처리의 뜻으로 옳은 것은?','원시 데이터를 원하는 형식으로 변환하는 작업','데이터를 그래프로 보여 주는 기술','데이터를 암호문으로 바꾸는 작업','웹에서 데이터를 자동으로 모으는 작업','그래프로 보여 주는 것은 시각화예요.'],
+['누락되어 비어 있는 값을 무엇이라고 할까?','결측치','이상치','평균값','속성값','결측치 = 빈값, 이상치 = 튀는 값'],
+['"서로 비슷한 데이터를 하나로 합치는 작업"은?','데이터 통합','데이터 정리','데이터 정규화','데이터 시각화','정리=고치기, 통합=합치기, 정규화=범위 맞추기'],
+['데이터를 공통 척도나 일정한 범위로 바꾸는 작업은?','데이터 정규화','데이터 통합','데이터 수집','웹크롤링','정규화는 값의 범위를 맞추는 것'],
+['오렌지3에서 결측치를 처리하는 위젯은?','Impute','Scatter Plot','Word Cloud','Merge Data','Impute에서 결측치가 있는 행을 지우거나 평균 등으로 채워요.'],
+['calories와 exercise 데이터를 User_ID 기준으로 합치는 위젯은?','Merge Data','Discretize','Select Rows','Formula','두 데이터 합치기 = Merge Data'],
+['나이(Age)를 세 구간으로 나눌 때 쓰는 위젯은?','Discretize','Impute','File','Box Plot','숫자를 구간으로 나누기 = Discretize'],
+['예측하려는 결과 속성의 역할(Role)은?','target','feature','meta','ignore','feature=재료, target=정답, meta=참고, ignore=무시'],
+['산점도에서 다른 점들과 동떨어져 일반적이지 않은 값은?','이상치','결측치','중복값','정규값','이상치는 분석 결과를 왜곡할 수 있어요.']]},
+
+{id:'vis',unit:'u2',no:'2-3',name:'빅데이터 시각화',book:'76~87쪽',folder:'4',mid:'시각화_',pages:range(6,13),
+cards:[['데이터 시각화란?','수치·통계를 그래픽으로 표현하는 기술'],['분포와 이상치를 보는 그래프','박스 플롯'],['두 수치의 관계를 보는 그래프','산점도'],['구간별 분포를 보는 그래프','히스토그램(분포도)'],['워드 클라우드의 큰 글자는?','자주 나온 단어'],['비정형 데이터의 예','이미지, 텍스트, 소리']],
+quiz:[
+['두 수치 변수의 관계를 알아보기에 알맞은 것은?','산점도','원그래프','워드 클라우드','이미지 뷰어','운동 시간과 열량 소모처럼 두 값의 관계 = 산점도'],
+['통계 분포와 이상치를 함께 보여 주는 것은?','박스 플롯','선그래프','워드 클라우드','지도','박스 플롯 = 분포 + 이상치'],
+['전체에서 차지하는 비율을 보여 주기에 알맞은 것은?','원그래프','산점도','박스 플롯','선그래프','비율은 원, 비교는 막대, 시간 변화는 선'],
+['비정형 데이터에 해당하는 것은?','윤동주 시의 본문','학교의 위도·경도','학생의 키','날짜','텍스트·이미지·소리는 형식이 정해지지 않은 비정형'],
+['워드 클라우드에 대한 설명으로 옳은 것은?','자주 나온 단어일수록 크게 보인다','두 수치의 관계를 회귀선으로 보여 준다','글자 크기는 가나다 순서로 정해진다','이미지 데이터를 지도에 표시한다','글자 크기 = 빈도'],
+['산점도에서 운동 시간이 늘수록 소모 열량도 늘었다. 알맞은 해석은?','두 값은 비례하는 경향이 있다','두 값은 아무 관계가 없다','운동 시간이 늘면 열량 소모가 준다','모든 사람의 열량 소모가 같다','같이 올라가면 비례 관계'],
+['위도·경도 데이터를 지도에 표시하는 위젯은?','Geo Map','Corpus','Impute','Image Viewer','Latitude=위도, Longitude=경도'],
+['텍스트 데이터를 워드 클라우드로 만드는 순서는?','Corpus → Preprocess Text → Word Cloud','Word Cloud → Corpus → Preprocess Text','File → Geo Map → Word Cloud','Preprocess Text → Word Cloud → Corpus','불러오기 → 불필요한 문자 제거 → 워드 클라우드']]},
+
+{id:'var',unit:'u3',no:'2-1',name:'변수와 자료형',book:'118~121쪽',folder:'5',mid:'프로그래밍_',pages:range(1,3),
+cards:[['변수란?','값을 저장하고 나중에 참조하는 기억 장소'],['= 의 뜻','오른쪽 값을 왼쪽 변수에 저장 (대입)'],['자료형 확인 함수','type()'],['리스트와 튜플의 차이','리스트 [ ] 수정 가능\n튜플 ( ) 수정 불가'],['딕셔너리의 모양','{ 키 : 값 }'],['변수 이름 규칙','숫자로 시작 X, 공백 X,\n예약어 X, 대소문자 구별']],
+quiz:[
+['다음 코드의 출력 결과는?','11 111','10 110','11 110','10 100','x가 먼저 11이 되고, y = 100 + 11 = 111','x = 10\ny = 100\nx = x + 1\ny = y + x\nprint(x, y)'],
+['3.1415의 자료형은?','float','int','str','bool','소수점이 있으면 실수(float)'],
+['\'30\'의 자료형은?','str','int','float','bool','따옴표로 감싸면 숫자 모양이어도 문자열!'],
+['다음 코드를 실행하면?','오류(TypeError)가 난다','60','3030','30','숫자와 문자열은 더할 수 없어요.',"a = 30\nc = '30'\nprint(a + c)"],
+['다음 코드의 출력 결과는?','60.0','60','3030.0','30.0','정수 + 실수 = 실수','a = 30\nb = 30.0\nprint(a + b)'],
+['변수 이름으로 사용할 수 있는 것은?','my_score','2score','for','my score','숫자로 시작 X, 예약어 X, 공백 X'],
+['값을 수정할 수 없는 자료형은?','튜플','리스트','딕셔너리','집합','튜플 ( )은 수정 불가'],
+['중복을 허용하지 않고 순서가 없는 자료형은?','집합(set)','리스트(list)','튜플(tuple)','문자열(str)','집합은 순서 X, 중복 X']]},
+
+{id:'io',unit:'u3',no:'2-2',name:'표준입출력과 파일입출력',book:'122~125쪽',folder:'5',mid:'프로그래밍_',pages:range(4,7),
+cards:[['입력받는 함수','input()\n결과는 항상 문자열'],['문자열을 정수로 바꾸기','int()'],['파일 처리 순서','열기 → 처리 → 닫기'],["open의 'w', 'r', 'a'","w 쓰기, r 읽기, a 이어 쓰기"],['read / readline / readlines','전체 / 한 줄 / 모든 줄을 리스트로'],['\\n 의 뜻','줄 바꿈']],
+quiz:[
+['input()으로 입력받은 값의 자료형은?','문자열(str)','정수(int)','실수(float)','불(bool)','숫자를 쳐도 문자열! 계산하려면 int()로 바꿔요.'],
+['5를 입력했을 때 출력 결과는?','55','10','25','오류가 난다',"a는 문자열 '5'. 문자열 + 문자열은 이어 붙이기",'a = input()\nprint(a + a)'],
+['5를 입력했을 때 출력 결과는?','25','55','10','오류가 난다','int()로 바꾼 뒤 곱하면 5 × 5','a = input()\nprint(int(a) * int(a))'],
+["파일 끝에 내용을 이어서 쓰려면 open의 모드는?","'a'","'r'","'w'","'x'","'w'는 기존 내용을 지우고 새로 써요."],
+['파일의 남은 줄을 모두 읽어 리스트로 돌려주는 것은?','readlines()','readline()','read()','write()','s가 붙은 readlines()'],
+['파일입출력의 올바른 순서는?','열기 → 처리 → 닫기','처리 → 열기 → 닫기','닫기 → 처리 → 열기','열기 → 닫기 → 처리','open() → read/write → close()'],
+['함수를 사용하는 장점이 아닌 것은?','코드 중복이 늘어난다','코드가 간결해진다','수정하기 편하다','다시 사용할 수 있다','함수를 쓰면 중복이 줄어요.'],
+["len('python')의 결과는?",'6','5','7','python','글자 수: p, y, t, h, o, n = 6']]},
+
+{id:'multi',unit:'u3',no:'2-3',name:'다차원 데이터',book:'126~131쪽',folder:'6',mid:'제어구조_',pages:range(8,12),
+cards:[['리스트 인덱스의 시작','0부터'],['맨 뒤에 값 추가','append()'],['딕셔너리에서 값 꺼내기','이름[키]'],['2차원 리스트 접근','이름[행][열]'],['없는 키를 꺼내면?','KeyError'],['오류가 나도 멈추지 않게','try ~ except']],
+quiz:[
+['다음 코드의 출력 결과는?','100','95','85','오류가 난다','인덱스는 0부터: 0→95, 1→85, 2→100','size = [95, 85, 100, 90]\nprint(size[2])'],
+['다음 코드의 출력 결과는?','[1, 2, 3, 4]','[4, 1, 2, 3]','[1, 2, 3]','[1, 2, 4]','append는 맨 뒤에 추가','a = [1, 2, 3]\na.append(4)\nprint(a)'],
+['다음 코드의 출력 결과는?','230','85','250','S','1행(두 번째 줄)의 1열(두 번째 값)',"c = [[95, 250, 'M'],\n     [85, 230, 'S']]\nprint(c[1][1])"],
+['다음 코드의 출력 결과는?','2','3','1','오류가 난다',"같은 키 '가'를 다시 넣으면 값만 바뀌고, '나'는 새로 추가돼요.","d = {'가': 1}\nd['가'] = 5\nd['나'] = 7\nprint(len(d))"],
+['다음 코드를 실행하면?','KeyError가 난다','0이 출력된다','95가 출력된다','아무것도 안 한다',"'한준'이라는 키가 없어요.","d = {'내빈': 95}\nprint(d['한준'])"],
+['다음 코드의 출력 결과는?','100','95','민수','상의',"바깥 키 '민수' → 안쪽 키 '상의'","c = {'내빈': {'상의': 95},\n     '민수': {'상의': 100}}\nprint(c['민수']['상의'])"],
+['2차원 데이터에 대한 설명으로 옳은 것은?','1차원 데이터를 여러 개 모은 것','값 하나만 저장한 것','문자만 저장할 수 있는 것','수정할 수 없는 것','리스트 안에 리스트, 딕셔너리 안에 딕셔너리']]},
+
+{id:'ctrl',unit:'u3',no:'2-4',name:'제어 구조의 응용',book:'132~145쪽',folder:'6',mid:'제어구조_',pages:range(13,22),
+cards:[['제어 구조 3가지','순차, 선택, 반복'],['range(0, 10, 2)','0, 2, 4, 6, 8\n(끝 값은 빠짐)'],['for와 while','for: 횟수가 정해짐\nwhile: 조건이 참인 동안'],['break와 continue','break: 반복 종료\ncontinue: 이번만 건너뜀'],['% 연산자','나머지'],['함수를 만드는 키워드','def (결과는 return)']],
+quiz:[
+['다음 코드의 출력 결과는?','10','15','6','5','range(1, 5)는 1, 2, 3, 4 → 합 10','s = 0\nfor i in range(1, 5):\n    s += i\nprint(s)'],
+['range(5, 0, -1)이 만드는 값은?','5, 4, 3, 2, 1','5, 4, 3, 2, 1, 0','0, 1, 2, 3, 4','4, 3, 2, 1, 0','끝 값 0은 포함되지 않아요.'],
+['다음 코드의 출력 결과는?','홀수','짝수','7','아무것도 출력되지 않는다','7 % 2 = 1 이므로 조건이 거짓 → else',"n = 7\nif n % 2 == 0:\n    print('짝수')\nelse:\n    print('홀수')"],
+['비회원이 55000원을 주문하면 총금액은?','55000','58000','52000','3000','5만 원 이상이라 배송비 면제',"member = 'n'\ntotal = 55000\nif member == 'y':\n    pass\nelif total >= 50000:\n    pass\nelse:\n    total += 3000\nprint(total)"],
+['다음 코드의 출력 결과는?','10 20','10 20 30','10 20 -10','10 20 30 20','음수 -10을 만나면 break로 반복 끝','for i in [10, 20, -10, 30]:\n    if i < 0:\n        break\n    print(i, end=\' \')'],
+['다음 코드의 출력 결과는?','10 20 30','10 20','-10','10 20 -10 30','continue는 -10만 건너뛰고 계속','for i in [10, 20, -10, 30]:\n    if i < 0:\n        continue\n    print(i, end=\' \')'],
+["'만세!'는 몇 번 출력될까?",'3번','2번','4번','끝없이','i가 0, 1, 2일 때 실행',"i = 0\nwhile i < 3:\n    print('만세!')\n    i += 1"],
+['문법에 맞는 것은?','if – elif – elif (else 생략)','else만 단독으로 사용','else 뒤에 조건 쓰기','if 조건 뒤에 콜론(:) 생략','else는 생략할 수 있지만, 조건을 붙이거나 혼자 쓸 수는 없어요.'],
+['다음 코드의 출력 결과는?','6','3','10','0','1 + 2 + 3 = 6','def total(n):\n    s = 0\n    for i in range(1, n + 1):\n        s += i\n    return s\nprint(total(3))'],
+['지역 변수에 대한 설명으로 옳은 것은?','선언한 함수 안에서만 사용한다','프로그램 어디서나 사용한다','함수 밖에서 선언한다','global로 선언해야만 생긴다','함수가 끝나면 사라져요.']]},
+
+{id:'obj',unit:'u3',no:'2-5',name:'객체와 클래스',book:'146~153쪽',folder:'7',mid:'객체와클래스_',pages:range(23,34),
+cards:[['클래스란?','객체를 만들기 위한 설계도'],['객체의 구성','속성(데이터) + 메소드(행동)'],['인스턴스란?','메모리에 실체화된 객체'],['생성자 이름','__init__\n객체를 만들 때 자동 호출'],['self의 뜻','자기 자신(그 객체)'],['print(객체) 때 불리는 것','__str__']],
+quiz:[
+['객체를 만들기 위한 설계도는?','클래스','인스턴스','메소드','속성','클래스 = 붕어빵 틀, 객체 = 붕어빵'],
+['클래스 안에 정의한 함수를 무엇이라고 할까?','메소드','속성','변수','모듈','속성은 데이터, 메소드는 행동'],
+['person 객체의 "속성"에 해당하는 것은?','나이','걷기','먹기','일하기','걷기·먹기·일하기는 메소드'],
+['객체가 만들어질 때 자동으로 호출되는 메소드는?','__init__','__str__','__len__','__main__','생성자 __init__'],
+['다음 코드의 출력 결과는?','데미안','Book','title','book','self.title에 저장한 값을 출력',"class Book:\n    def __init__(self, title):\n        self.title = title\nb = Book('데미안')\nprint(b.title)"],
+['두 번째 줄의 출력 결과는?','대여 중','대여함','True','False','첫 번째 호출에서 rented가 True가 됐어요.',"class Book:\n    def __init__(self):\n        self.rented = False\n    def rent(self):\n        if not self.rented:\n            self.rented = True\n            return '대여함'\n        return '대여 중'\nb = Book()\nprint(b.rent())\nprint(b.rent())"],
+['def __init__(self, title, author, year)인 클래스의 객체를 만들 때 넣는 값의 개수는?','3개','4개','2개','0개','self는 넣지 않아요.'],
+['객체지향 프로그래밍의 장점으로 알맞은 것은?','재사용과 유지 보수가 쉽다','클래스 없이 객체를 만든다','순서대로만 실행할 수 있다','큰 프로그램에는 쓸 수 없다','크고 복잡한 소프트웨어에 유리해요.']]}
+];
+
+/* ⭐ 핵심 문제: 교과서 단원 평가(86~87쪽)·개념 정리하기·필기노트 ★ 내용.
+   pick = 위 퀴즈 중 핵심 문제 번호(0부터), add = 새 문제 (뒤에 붙여야 오답 저장 번호가 안 바뀜) */
+const CORE={
+zip:{pick:[0,1,2,3,5,7],add:[
+ ['반복되는 글자와 그 횟수를 기록하는 압축 방식은?','런 길이 부호화','허프만 부호화','표본화','양자화','같은 데이터가 몇 번 반복되는지 기록해요. (단원 평가 7번 유형)'],
+ ['연속된 이미지(프레임)의 비슷함을 이용하는 영상 압축 방식은?','MPEG','JPEG','PNG','ZIP','M = Moving! 달라진 부분만 저장해요. (단원 평가 14번 유형)'],
+ ['데이터 압축의 효과로 옳지 않은 것은?','전송 시간이 늘어난다','저장 공간이 절약된다','데이터 관련 비용이 줄어든다','전기 사용을 줄일 수 있다','압축하면 전송 시간이 줄어요. (단원 평가 1번 유형)']]},
+enc:{pick:[0,1,3,4,5],add:[
+ ['본인 확인에 쓰는 비대칭 암호화 활용 사례는?','전자 서명','OTP','보안 카드','카이사르 암호','OTP와 보안 카드는 대칭 암호화예요. (단원 평가 8번 유형)'],
+ ['암호문을 다시 평문으로 바꾸는 것은?','복호화','암호화','부호화','정규화','평문 → 암호문은 암호화, 거꾸로는 복호화']]},
+collect:{pick:[0,2,4,5],add:[
+ ['"데이터가 빠르게 생성되고 수집된다"는 3V 중 무엇일까?','속도(Velocity)','양(Volume)','다양성(Variety)','가치(Value)','양=크기, 속도=빠르기, 다양성=형태 (단원 평가 13번 유형)']]},
+pre:{pick:[0,1,2,8],add:[]},
+vis:{pick:[0,1,3,4],add:[
+ ['수치·통계 데이터를 그래픽으로 표현해 이해하기 쉽게 만드는 기술은?','데이터 시각화','데이터 전처리','데이터 압축','웹크롤링','그래픽으로 표현 = 시각화 (단원 평가 10번 유형)']]},
+var:{pick:[0,3,6],add:[]},
+io:{pick:[0,2,5],add:[
+ ['키보드 입력과 화면 출력처럼 기본으로 정해진 입출력을 무엇이라고 할까?','표준입출력','파일입출력','웹크롤링','예외 처리','기본 입력=표준 입력, 기본 출력=표준 출력']]},
+multi:{pick:[0,2,5,6],add:[]},
+ctrl:{pick:[0,2,4,5,7],add:[
+ ['제어 구조 안에 또 다른 제어 구조가 들어 있는 것은?','중첩 제어 구조','순차 구조','1차원 데이터','표준입출력','예: for 안의 for, if 안의 if'],
+ ['같은 명령을 여러 번 실행할 때 쓰는 구조는?','반복 구조','선택 구조','순차 구조','객체 구조','반복은 for, while']]},
+obj:{pick:[0,1,3,4,5],add:[
+ ['클래스로부터 만들어져 메모리에 실체화된 객체를 무엇이라고 할까?','인스턴스','메소드','속성','생성자','개념 정리: 실체화된 객체 = 인스턴스']]}
+};
+const STAR=new Set();
+for(const l of L){
+ const c=CORE[l.id];
+ c.pick.forEach(k=>STAR.add(l.id+':'+k));
+ c.add.forEach(q=>{STAR.add(l.id+':'+l.quiz.length);l.quiz.push(q)});
+}
+const coreList=()=>L.flatMap(l=>l.quiz.map((q,k)=>({l,k,q})).filter(x=>STAR.has(l.id+':'+x.k)));
+
+const UNITS={u1:{menu:'1. 압축과 암호화',full:'Ⅱ. 데이터 · 1. 디지털 데이터의 압축과 암호화',color:'var(--data)'},
+ u2:{menu:'2. 빅데이터',full:'Ⅱ. 데이터 · 2. 빅데이터',color:'var(--data)'},
+ u3:{menu:'프로그래밍',full:'Ⅲ. 알고리즘과 프로그래밍 · 2. 프로그래밍',color:'var(--prog)'}};
+
+const MISSIONS=[
+['25분','압축·암호화: 카드 뒤집기 → 퀴즈',[['압축','zip/flip'],['암호화','enc/flip']]],
+['10분','계산 연습: 런 길이 부호화, 압축비, 암호 풀기',[['압축 풀이','zip/img3'],['암호 풀이','enc/img3']]],
+['20분','빅데이터: 카드 뒤집기 → 퀴즈',[['수집','collect/flip'],['전처리','pre/flip'],['시각화','vis/flip']]],
+['10분','☕ 쉬기 (간식 먹고 스트레칭!)',[]],
+['40분','프로그래밍: 코드 결과 맞히기',[['변수','var/quiz'],['입출력','io/quiz'],['다차원','multi/quiz'],['제어','ctrl/quiz'],['객체','obj/quiz']]],
+['15분','틀린 문제만 다시 풀기',[['오답 상자','wrong']]]];
+
+/* 저장 (브라우저가 막아도 화면은 동작) */
+let S={best:{},wrong:[],done:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('info-exam')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('info-exam',JSON.stringify(S))}catch(e){}};
+
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const stars=id=>{const p=S.best[id]||0;const n=p>=100?3:p>=80?2:p>=60?1:0;return '★'.repeat(n)+'☆'.repeat(3-n)};
+
+function buildMenu(){
+ let h='<a class="top" href="#home">홈</a>';
+ for(const [k,u] of Object.entries(UNITS)){
+  h+=`<div class="group"><button class="top">${u.menu} ▾</button><div class="drop"><b>${u.full}</b>`+
+   L.filter(l=>l.unit===k).map(l=>`<a href="#${l.id}">${l.no} ${l.name}</a>`).join('')+'</div></div>';
+ }
+ $('#menu').innerHTML=h+'<a class="top" href="#core">⭐ 핵심 문제</a><a class="top" href="#wrong">📮 오답 상자</a>';
+}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('.group');
+ document.querySelectorAll('.group').forEach(x=>x.classList.toggle('open',x===g&&e.target.classList.contains('top')&&!x.classList.contains('open')));
+ if(e.target.id==='burger')$('#menu').classList.toggle('show');
+ else if(e.target.closest('#menu a'))$('#menu').classList.remove('show');
+ if(e.target.classList.contains('pic')){$('#zoom img').src=e.target.src;$('#zoom').style.display='block'}
+ if(e.target.closest('#zoom'))$('#zoom').style.display='none';
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#zoom').style.display='none'});
+
+function home(){
+ const got=L.filter(l=>(S.best[l.id]||0)>=60).length, pct=Math.round(got/L.length*100);
+ const next=L.find(l=>(S.best[l.id]||0)<60)||L[0];
+ app.innerHTML=`
+ <section class="card hero">
+  <h1>선택형 시험, 보고 고를 수 있으면 끝!</h1>
+  <div class="progress"><i style="width:${pct}%"></i></div>
+  <div>시험범위 <b>${pct}%</b> 정복 (퀴즈 60점 이상이면 정복)</div>
+  <a class="big" href="#${next.id}/flip">▶ 오늘의 미션 시작</a>
+  <div style="margin-top:16px"><a class="go" href="#core">⭐ 시간이 없으면: 핵심 문제 ${STAR.size}개만 풀기</a></div>
+ </section>
+ <h2>🧭 한 단원 3단계 공부법</h2>
+ <div class="steps">
+  <div><span>🃏</span><b>1. 보기</b><br>카드를 뒤집으며<br>답을 먼저 말해 보기</div>
+  <div><span>⚖️</span><b>2. 비교</b><br>헷갈리는 짝을<br>개념 비교로 확인</div>
+  <div><span>🎯</span><b>3. 도전</b><br>퀴즈 풀고<br>별 3개 모으기</div>
+ </div>
+ <h2>⏱️ 일요일 2시간 미션</h2>
+ ${MISSIONS.map((m,i)=>`<div class="mission ${S.done[i]?'done':''}">
+   <input type="checkbox" data-m="${i}" ${S.done[i]?'checked':''} aria-label="${m[1]} 완료">
+   <span class="t">${m[0]}</span><span class="w">${m[1]}</span>
+   <span>${m[2].map(x=>`<a class="go" href="#${x[1]}">${x[0]}</a> `).join('')}</span></div>`).join('')}
+ <p style="color:var(--sub)">월요일 아침에는 <b>개념 비교</b>만 10분 훑기!</p>
+ <h2>🗺️ 스테이지 지도</h2>
+ <div class="map">${L.map((l,i)=>`<a class="stage" style="--c:${UNITS[l.unit].color}" href="#${l.id}">
+   <small>STAGE ${i+1} · ${l.book}</small><strong>${l.name}</strong><span class="stars">${stars(l.id)}</span></a>`).join('')}</div>`;
+ app.querySelectorAll('[data-m]').forEach(c=>c.onchange=()=>{S.done[c.dataset.m]=c.checked;save();c.parentNode.classList.toggle('done',c.checked)});
+}
+
+function lesson(l,tab){
+ const tabs=[['note','📒 필기정리'],...IMG_NAMES.map((n,i)=>['img'+i,n[2]]),['flip','🔄 카드 뒤집기'],['quiz','🎯 도전 퀴즈']];
+ if(!tabs.some(t=>t[0]===tab))tab='note';
+ const i=L.indexOf(l), prev=L[i-1], next=L[i+1];
+ app.innerHTML=`<span class="tag" style="--c:${UNITS[l.unit].color}">${UNITS[l.unit].full}</span>
+  <h1>${l.no} ${l.name} <small style="font-size:15px;color:var(--sub)">교과서 ${l.book}</small></h1>
+  <div class="tabs">${tabs.map(t=>`<a href="#${l.id}/${t[0]}" class="${t[0]===tab?'on':''}">${t[1]}</a>`).join('')}</div>
+  <div id="body"></div>
+  <div class="pager">${prev?`<a class="go" href="#${prev.id}">← ${prev.name}</a>`:'<span></span>'}${next?`<a class="go" href="#${next.id}">다음: ${next.name} →</a>`:'<a class="go" href="#home">🏁 홈으로</a>'}</div>`;
+ const body=$('#body');
+ const on=app.querySelector('.tabs a.on'); on.parentNode.scrollLeft=on.offsetLeft-on.parentNode.offsetLeft-20;
+
+ if(tab==='note'){
+  body.innerHTML=(l.note?`<div class="card note" style="margin-bottom:14px">${l.note}</div>`:'')+
+   l.pages.map(p=>`<img class="pic" loading="lazy" src="${l.folder}/필기노트/필기노트_${p}.png" alt="${l.name} 필기노트 ${p}">`).join('');
+ }else if(tab.startsWith('img')){
+  const n=IMG_NAMES[+tab.slice(3)], src=`${l.folder}/${n[0]}_${l.mid}${n[1]}.png`;
+  body.innerHTML=`<img class="pic" src="${src}" alt="${l.name} ${n[1]}">`;
+  const none=()=>{body.innerHTML=`<div class="card empty"><span>🎨</span><b>그림 준비 중이에요</b><br>그동안 필기정리와 카드로 공부해요!</div>`};
+  body.firstChild.onerror=l.id!=='pre'?none:()=>{
+   /* 전처리 전용 그림이 없으면 8번 폴더의 빅데이터(66~70쪽) 그림을 보여 준다 */
+   body.innerHTML=`<p style="text-align:center;margin-bottom:10px">📎 빅데이터 수집·전처리를 함께 정리한 그림이에요 (66~70쪽). 71~75쪽은 필기정리를 보세요.</p><img class="pic" src="8/${n[0]}_빅데이터_${n[1]}.png" alt="빅데이터 ${n[1]}">`;
+   body.lastChild.onerror=none;
+  };
+ }else if(tab==='flip'){
+  body.innerHTML=`<p style="margin-bottom:10px">답을 먼저 말한 다음 카드를 눌러 보세요.</p><div class="flips">${l.cards.map((c,k)=>`<button class="flip" data-k="${k}">${esc(c[0])}</button>`).join('')}</div>
+   <div style="text-align:center"><a class="big" href="#${l.id}/quiz">🎯 퀴즈 도전</a></div>`;
+  body.querySelectorAll('.flip').forEach(b=>b.onclick=()=>{const on=b.classList.toggle('on');b.textContent=l.cards[b.dataset.k][on?1:0]});
+ }else{
+  const all=l.quiz.map((q,k)=>({l,k,q})), star=x=>STAR.has(l.id+':'+x.k);
+  runQuiz(body,[...shuffle(all.filter(star)),...shuffle(all.filter(x=>!star(x)))],(right,total)=>{
+   const score=Math.round(right/total*100);
+   S.best[l.id]=Math.max(S.best[l.id]||0,score);save();
+   return `<div class="stars" style="font-size:44px">${stars(l.id)}</div><h1>${total}문제 중 ${right}개 정답!</h1>
+    <p>${score===100?'완벽해요! 🎉':score>=60?'좋아요! 이 스테이지 정복 👍':'괜찮아요. 카드를 한 번 더 보고 다시 도전!'}</p>`;
+  },l);
+  body.insertAdjacentHTML('afterend',`<details class="card answers"><summary>📖 정답과 해설 모두 보기 (${l.quiz.length}문제)</summary>
+   <ol>${l.quiz.map((q,k)=>`<li><div class="q">${STAR.has(l.id+':'+k)?'⭐ ':''}${esc(q[0])}</div>${q[6]?`<pre>${esc(q[6])}</pre>`:''}
+    <div class="ans">✅ 정답: ${esc(q[1])}</div><div>💡 ${esc(q[5])}</div></li>`).join('')}</ol></details>`);
+ }
+}
+
+function runQuiz(body,list,finish,l){
+ let i=0,right=0;
+ function show(){
+  const {l:les,k,q}=list[i], [question,answer,w1,w2,w3,why,code]=q, key=les.id+':'+k;
+  const opts=shuffle([answer,w1,w2,w3]);
+  body.innerHTML=`<div class="card"><small>${i+1} / ${list.length} · ${les.name}${STAR.has(key)?' · ⭐ 핵심':''}</small>
+   <div class="q">${esc(question)}</div>${code?`<pre>${esc(code)}</pre>`:''}
+   ${opts.map((o,n)=>`<button class="opt" data-n="${n}">${'①②③④'[n]} ${esc(o)}</button>`).join('')}<div id="after"></div></div>`;
+  const buttons=[...body.querySelectorAll('.opt')];
+  buttons.forEach(b=>b.onclick=()=>{
+   const ok=opts[b.dataset.n]===answer;
+   buttons.forEach(x=>{x.disabled=true;if(opts[x.dataset.n]===answer)x.classList.add('ok')});
+   S.wrong=S.wrong.filter(x=>x!==key);
+   if(ok)right++;else{b.classList.add('no');S.wrong.push(key)}
+   save();
+   $('#after').innerHTML=`<div class="why"><b>${ok?'⭕ 정답!':'❌ 아쉬워요'}</b><br><span class="ans">✅ 정답: ${esc(answer)}</span><br>💡 ${esc(why)}</div><button class="next">${i+1<list.length?'다음 문제 →':'결과 보기'}</button>`;
+   $('#after .next').onclick=()=>{i++;i<list.length?show():end()};
+   $('#after').scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+ }
+ function end(){
+  body.innerHTML=`<div class="card" style="text-align:center">${finish(right,list.length)}
+   <button class="next" id="again">다시 풀기</button> <a class="go" href="#wrong">📮 오답 상자</a> <a class="go" href="#home">홈</a></div>`;
+  $('#again').onclick=()=>route();
+ }
+ show();
+}
+
+function core(){
+ const list=coreList();
+ app.innerHTML=`<h1>⭐ 핵심 문제 ${list.length}개</h1><p style="margin:6px 0 14px">교과서 단원 평가와 개념 정리에서 중요하게 다룬 내용이에요. 단원 순서대로 나와요.</p><div id="body"></div>
+  <details class="card answers"><summary>📖 정답과 해설 모두 보기</summary><ol>${list.map(({l,q})=>`<li><small>${l.name}</small><div class="q">${esc(q[0])}</div>${q[6]?`<pre>${esc(q[6])}</pre>`:''}
+   <div class="ans">✅ 정답: ${esc(q[1])}</div><div>💡 ${esc(q[5])}</div></li>`).join('')}</ol></details>`;
+ runQuiz($('#body'),list,(r,t)=>`<h1>${t}문제 중 ${r}개 정답!</h1><p>틀린 문제는 오답 상자에 담았어요.</p>`);
+}
+
+function wrong(){
+ const list=S.wrong.map(key=>{const [id,k]=key.split(':');const l=L.find(x=>x.id===id);return l&&l.quiz[k]?{l,k:+k,q:l.quiz[k]}:null}).filter(Boolean);
+ app.innerHTML='<h1>📮 오답 상자</h1><p style="margin:6px 0 14px">맞히면 상자에서 사라져요.</p><div id="body"></div>';
+ const body=$('#body');
+ if(!list.length){body.innerHTML='<div class="card empty"><span>✨</span><b>틀린 문제가 없어요!</b><br>퀴즈를 풀면 틀린 문제가 여기에 모여요.</div>';return}
+ runQuiz(body,shuffle(list),(r,t)=>`<h1>${t}문제 중 ${r}개 해결!</h1><p>남은 오답 ${S.wrong.length}개</p>`);
+}
+
+function route(){
+ const [id,tab]=location.hash.slice(1).split('/');
+ const l=L.find(x=>x.id===id);
+ $('#zoom').style.display='none';
+ if(l)lesson(l,tab);else if(id==='core')core();else if(id==='wrong')wrong();else home();
+}
+let last='';
+window.onhashchange=()=>{const id=location.hash.slice(1).split('/')[0];route();if(id!==last)window.scrollTo(0,0);last=id};
+buildMenu();route();
+</script>
+</body>
+</html>
